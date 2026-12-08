@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL OUAFI Advisory</title>
+<meta name="claude:search" content="Site vitrine d'exemple pour un cabinet d'audit, de conseil, de fiscalité et d'expertise comptable. On y parcourt l'accueil, les services, la présentation du cabinet et un formulaire de contact. Design blanc et vert émeraude avec de grands blocs de couleur, en français. Modèle de site professionnel à personnaliser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre, rassurant, précis, comme un rapport d'audit bien tenu
+   IDEA: une boîte de dossiers classés, chaque section est un compartiment net
+   PICTURE: un bilan comptable avec loupe et tampon « Vérifié », en SVG
+   COLOUR/TYPE: blanc, émeraude #00a86b, rose pâle #ffd6e0, noir; Schibsted Grotesk
+   LAYOUT: page découpée en rectangles nets; empilée sous 600px */
+
+/* ===== Couleurs : changez ces valeurs pour adapter le site à votre marque ===== */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#04140d);
+  --ink:light-dark(#0b0b0b,#eef6f1);
+  --muted:light-dark(#4a524e,#a9bdb2);
+  --main:#00a86b;          /* couleur principale */
+  --main-deep:light-dark(#007a4e,#00c27c);
+  --soft:light-dark(#ffd6e0,#3a1f27);   /* couleur douce */
+  --line:light-dark(#e4e8e6,#1c3328);
+  --card:light-dark(#f6faf8,#0a2118);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.note{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ===== En-tête ===== */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.logo span.mark{width:34px;height:34px;background:var(--main);color:#fff;display:grid;place-items:center;font-size:16px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--main-deep)}
+nav a.cta{background:var(--ink);color:var(--bg)}
+nav a.cta:hover{background:var(--main);color:#fff}
+.menu-btn{display:none}
+@media(max-width:760px){
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:1px solid var(--line);background:none;color:inherit;font:inherit;font-weight:600;padding:0 14px;cursor:pointer}
+  nav{flex-basis:100%;display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column}
+}
+
+/* ===== Accueil ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(78vh,680px)}
+.hero-text{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.hero-text p{font-size:19px;color:var(--muted)}
+.hero-pic{background:var(--main);display:grid;place-items:center;padding:32px;position:relative;overflow:hidden}
+.hero-pic svg{width:100%;max-width:520px;height:auto}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font:inherit;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--main);border-color:var(--main);color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:22px max(2vw,16px);border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:20px}
+.facts span{color:var(--muted);font-size:15px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero-pic{min-height:300px}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ===== Services ===== */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.intro p{color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.svc{background:var(--bg);padding:clamp(24px,3vw,40px)}
+.svc svg{width:48px;height:48px;margin-bottom:14px}
+.svc p{color:var(--muted)}
+.svc ul{margin:0;padding-left:1.1em}
+.svc li{margin:4px 0}
+@media(max-width:760px){.intro,.services{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== À propos ===== */
+.about{background:var(--soft)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.values{display:grid;gap:14px;align-content:start}
+.value{background:var(--bg);padding:20px 22px}
+.value h3{margin-bottom:4px}
+.value p{margin:0;color:var(--muted);font-size:16px}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:40px;height:40px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+@media(max-width:760px){.about-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Contact ===== */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.coords{background:var(--ink);color:var(--bg);padding:clamp(24px,3vw,40px);align-self:start}
+.coords h3{color:var(--main)}
+.coords dl{margin:0;display:grid;gap:14px}
+.coords dt{font-size:14px;opacity:.7}
+.coords dd{margin:0;font-weight:600}
+form{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0;width:100%}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--main)}
+.err{color:#c1121f;font-size:14px;font-weight:600;min-height:1em}
+.ok{background:var(--main);color:#fff;padding:18px 20px;font-weight:600}
+@media(max-width:760px){.contact-grid,.row{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Pied de page ===== */
+footer{background:var(--main);color:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px)}
+footer a{text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     À PERSONNALISER : tout ce qui est marqué « exemple »
+     doit être remplacé par vos vraies informations.
+     ========================================================= -->
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#accueil"><span class="mark">EO</span>EL OUAFI Advisory</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="en.html" hreflang="en" lang="en">English</a></li>
+        <li><a href="#contact" class="cta">Nous contacter</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== ACCUEIL ===== -->
+  <section id="accueil">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Audit, conseil, fiscalité et comptabilité pour les entreprises qui avancent</h1>
+        <p>Nous tenons vos comptes, sécurisons vos déclarations et vous aidons à prendre les bonnes décisions, de la création de votre société jusqu'à sa croissance.</p>
+        <div class="btns">
+          <a class="btn" href="#contact">Demander un rendez-vous</a>
+          <a class="btn ghost" href="#services">Voir nos services</a>
+        </div>
+        <p class="note" style="margin-top:20px">Textes et coordonnées d'exemple, à remplacer par ceux de votre cabinet.</p>
+      </div>
+      <div class="hero-pic" aria-hidden="true">
+        <svg viewBox="0 0 520 440" role="img">
+          <!-- ombre -->
+          <rect x="88" y="62" width="300" height="350" fill="#007a4e"/>
+          <!-- feuille du bilan -->
+          <rect x="70" y="44" width="300" height="350" fill="#ffffff"/>
+          <rect x="70" y="44" width="300" height="56" fill="#0b0b0b"/>
+          <text x="92" y="80" fill="#fff" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="20">Bilan annuel</text>
+          <g font-family="Schibsted Grotesk,sans-serif" font-size="14" fill="#0b0b0b">
+            <text x="92" y="136">Actif</text><text x="348" y="136" text-anchor="end" font-weight="600">1 240 000</text>
+            <text x="92" y="170">Passif</text><text x="348" y="170" text-anchor="end" font-weight="600">1 240 000</text>
+            <text x="92" y="204">Chiffre d'affaires</text><text x="348" y="204" text-anchor="end" font-weight="600">860 500</text>
+            <text x="92" y="238">Charges</text><text x="348" y="238" text-anchor="end" font-weight="600">612 300</text>
+          </g>
+          <g stroke="#e4e8e6" stroke-width="1.5">
+            <line x1="92" y1="148" x2="348" y2="148"/><line x1="92" y1="182" x2="348" y2="182"/>
+            <line x1="92" y1="216" x2="348" y2="216"/><line x1="92" y1="250" x2="348" y2="250"/>
+          </g>
+          <!-- petit graphique en barres -->
+          <g fill="#00a86b">
+            <rect x="96" y="330" width="34" height="40"/><rect x="146" y="310" width="34" height="60"/>
+            <rect x="196" y="290" width="34" height="80"/><rect x="246" y="268" width="34" height="102"/>
+          </g>
+          <rect x="296" y="300" width="34" height="70" fill="#ffd6e0"/>
+          <line x1="88" y1="371" x2="350" y2="371" stroke="#0b0b0b" stroke-width="2"/>
+          <!-- loupe -->
+          <g transform="translate(330 190)">
+            <line x1="52" y1="52" x2="104" y2="104" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round"/>
+            <circle r="66" fill="#ffffff" fill-opacity=".35" stroke="#0b0b0b" stroke-width="12"/>
+            <path d="M-40 -28 A50 50 0 0 1 -6 -52" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- tampon -->
+          <g transform="translate(150 286) rotate(-12)">
+            <rect x="-62" y="-22" width="124" height="44" fill="none" stroke="#c1121f" stroke-width="4"/>
+            <text x="0" y="8" text-anchor="middle" fill="#c1121f" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="20">VÉRIFIÉ</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="facts wrap">
+      <div><b>Expertise comptable</b><span>Tenue, révision et bilans</span></div>
+      <div><b>Conformité fiscale</b><span>Déclarations dans les délais</span></div>
+      <div><b>Accompagnement</b><span>Un interlocuteur dédié</span></div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" class="band">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Quatre métiers, un seul interlocuteur</h2>
+        <p>Chaque mission commence par un échange pour comprendre votre activité. Nous vous proposons ensuite un accompagnement adapté à votre taille et à vos objectifs.</p>
+      </div>
+      <div class="services" id="svcList"></div>
+    </div>
+  </section>
+
+  <!-- ===== À PROPOS ===== -->
+  <section id="apropos" class="band about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>Un cabinet à taille humaine</h2>
+        <p>EL OUAFI Advisory accompagne des entrepreneurs, des PME et des associations. Notre équipe d'experts-comptables, d'auditeurs et de fiscalistes vous apporte des réponses claires, dans un langage simple.</p>
+        <p>Présentez ici votre histoire : l'année de création, le parcours des associés, les secteurs que vous connaissez le mieux.</p>
+        <h3 style="margin-top:28px">Comment nous travaillons</h3>
+        <ol class="steps">
+          <li><div><b>Premier rendez-vous</b><br>Nous écoutons vos besoins et analysons votre situation.</div></li>
+          <li><div><b>Proposition claire</b><br>Vous recevez une lettre de mission avec un prix connu à l'avance.</div></li>
+          <li><div><b>Suivi régulier</b><br>Un point fixe chaque mois ou chaque trimestre, selon vos besoins.</div></li>
+        </ol>
+      </div>
+      <div class="values">
+        <div class="value"><h3>Rigueur</h3><p>Des comptes justes et des contrôles documentés.</p></div>
+        <div class="value"><h3>Confidentialité</h3><p>Vos informations restent strictement protégées.</p></div>
+        <div class="value"><h3>Disponibilité</h3><p>Une réponse rapide à chacune de vos questions.</p></div>
+        <div class="value"><h3>Indépendance</h3><p>Un avis objectif, dans votre seul intérêt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="band">
+    <div class="wrap">
+      <h2>Parlons de votre projet</h2>
+      <p style="color:var(--muted)">Laissez-nous un message, nous vous répondons sous 48 heures ouvrées.</p>
+      <div class="contact-grid" style="margin-top:28px">
+        <div class="coords">
+          <h3>Coordonnées</h3>
+          <dl>
+            <dt>Adresse (exemple)</dt><dd>00, avenue Exemple, Ville, Maroc</dd>
+            <dt>Téléphone (exemple)</dt><dd>+212 5 00 00 00 00</dd>
+            <dt>E-mail (exemple)</dt><dd>contact@elouafi-advisory.ma</dd>
+            <dt>Horaires</dt><dd>Lundi au vendredi, 9 h – 18 h</dd>
+          </dl>
+        </div>
+        <div id="formBox">
+          <form id="form" novalidate>
+            <div class="row">
+              <label>Nom complet<input id="nom" name="nom" autocomplete="name" required></label>
+              <label>Société<input id="societe" name="societe" autocomplete="organization"></label>
+            </div>
+            <div class="row">
+              <label>E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+              <label>Téléphone<input id="tel" name="tel" type="tel" autocomplete="tel"></label>
+            </div>
+            <label>Service souhaité
+              <select id="service" name="service">
+                <option>Audit</option><option>Conseil</option><option>Fiscalité</option><option>Comptabilité</option><option>Autre</option>
+              </select>
+            </label>
+            <label>Votre message<textarea id="message" name="message" required></textarea></label>
+            <div class="err" id="err" role="alert"></div>
+            <div><button class="btn" type="submit">Envoyer le message</button></div>
+            <p class="note">Ce formulaire est une démonstration : il faudra le relier à un service d'envoi (par exemple Formspree) pour recevoir les messages.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> EL OUAFI Advisory. Tous droits réservés.</span>
+    <a href="#accueil">Retour en haut</a>
+  </div>
+</footer>
+
+<script>
+{
+  // ===== Liste des services : modifiez les textes ici =====
+  const icons = {
+    audit:'<svg viewBox="0 0 48 48"><rect x="6" y="4" width="28" height="36" fill="#00a86b"/><circle cx="32" cy="30" r="9" fill="none" stroke="currentColor" stroke-width="4"/><line x1="38" y1="36" x2="45" y2="43" stroke="currentColor" stroke-width="4"/></svg>',
+    conseil:'<svg viewBox="0 0 48 48"><path d="M4 10h30v20H18l-8 8v-8H4z" fill="#00a86b"/><path d="M38 18h6v16h-4v6l-6-6h-12v-2" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+    fisc:'<svg viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" fill="#00a86b"/><line x1="16" y1="34" x2="32" y2="14" stroke="currentColor" stroke-width="4"/><circle cx="17" cy="16" r="4" fill="currentColor"/><circle cx="31" cy="32" r="4" fill="currentColor"/></svg>',
+    compta:'<svg viewBox="0 0 48 48"><rect x="4" y="26" width="9" height="18" fill="#00a86b"/><rect x="19" y="16" width="9" height="28" fill="#00a86b"/><rect x="34" y="6" width="9" height="38" fill="currentColor"/></svg>'
+  };
+  const services = [
+    {i:'audit',t:'Audit',d:'Un regard indépendant sur vos comptes pour rassurer vos associés, vos banques et vos partenaires.',l:['Audit légal et commissariat aux comptes','Audit contractuel et d\'acquisition','Contrôle interne et procédures']},
+    {i:'conseil',t:'Conseil',d:'Des recommandations concrètes pour structurer, financer et développer votre entreprise.',l:['Choix de la forme juridique et restructurations','Business plan et recherche de financement','Tableaux de bord et pilotage']},
+    {i:'fisc',t:'Fiscalité',d:'Des déclarations exactes et une fiscalité optimisée, dans le respect de la loi.',l:['IS, IR et TVA','Prix de transfert','Préparation aux contrôles fiscaux','Fiscalité des dirigeants']},
+    {i:'compta',t:'Comptabilité',d:'Une comptabilité tenue à jour, pour connaître votre situation à tout moment.',l:['Création de sociétés','Tenue et révision des comptes','États financiers annuels','Paie et déclarations sociales']}
+  ];
+  document.getElementById('svcList').innerHTML = services.map(s =>
+    `<article class="svc">${icons[s.i]}<h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`
+  ).join('');
+
+  // ===== Menu mobile =====
+  const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+
+  // ===== Année automatique =====
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===== Formulaire de contact (démonstration) =====
+  const form = document.getElementById('form'), err = document.getElementById('err');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nom = form.nom.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
+    if (!nom || !email || !msg) { err.textContent = 'Merci de remplir votre nom, votre e-mail et votre message.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Cette adresse e-mail ne semble pas valide.'; return; }
+    err.textContent = '';
+    const box = document.getElementById('formBox');
+    const p = document.createElement('div');
+    p.className = 'ok';
+    p.textContent = 'Merci ' + nom + ' ! Votre message est prêt. (Démonstration : aucun message n\'a réellement été envoyé.)';
+    box.replaceChildren(p);
+  });
+}
+</script>
+</body>
+</html>
