@@ -274,7 +274,7 @@ footer a{text-decoration:none;font-weight:600}
             <label>Votre message<textarea id="message" name="message" required></textarea></label>
             <div class="err" id="err" role="alert"></div>
             <div><button class="btn" type="submit">Envoyer le message</button></div>
-            <p class="note">Ce formulaire est une démonstration : il faudra le relier à un service d'envoi (par exemple Formspree) pour recevoir les messages.</p>
+            <p class="note">Votre message nous est envoyé directement par e-mail.</p>
           </form>
         </div>
       </div>
@@ -319,7 +319,13 @@ footer a{text-decoration:none;font-weight:600}
   // ===== Année automatique =====
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // ===== Formulaire de contact (démonstration) =====
+  // ===== Formulaire de contact (envoi par e-mail via FormSubmit) =====
+  const T = {
+    sending: 'Envoi en cours…', send: 'Envoyer le message', subject: 'Nouveau message du site : ',
+    ok: n => 'Merci ' + n + ' ! Votre message a bien été envoyé. Nous vous répondrons rapidement.',
+    fail: 'L\'envoi a échoué. Réessayez, ou écrivez-nous directement à elouafiaymane@gmail.com.'
+  };
+
   const form = document.getElementById('form'), err = document.getElementById('err');
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -327,11 +333,26 @@ footer a{text-decoration:none;font-weight:600}
     if (!nom || !email || !msg) { err.textContent = 'Merci de remplir votre nom, votre e-mail et votre message.'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Cette adresse e-mail ne semble pas valide.'; return; }
     err.textContent = '';
-    const box = document.getElementById('formBox');
-    const p = document.createElement('div');
-    p.className = 'ok';
-    p.textContent = 'Merci ' + nom + ' ! Votre message est prêt. (Démonstration : aucun message n\'a réellement été envoyé.)';
-    box.replaceChildren(p);
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = T.sending;
+    fetch('https://formsubmit.co/ajax/elouafiaymane@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: T.subject + nom, _template: 'table', _replyto: email,
+        nom: nom, societe: form.societe.value.trim(), email: email,
+        telephone: form.tel.value.trim(), service: form.service.value, message: msg
+      })
+    }).then(r => r.json()).then(res => {
+      if (String(res.success) !== 'true') throw new Error(res.message || '');
+      const p = document.createElement('div');
+      p.className = 'ok';
+      p.textContent = T.ok(nom);
+      document.getElementById('formBox').replaceChildren(p);
+    }).catch(() => {
+      err.textContent = T.fail;
+      btn.disabled = false; btn.textContent = T.send;
+    });
   });
 }
 </script>
